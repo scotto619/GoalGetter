@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>GoalGetter • Goal Tracker</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+</head>
+<body>
+  <div class="app">
+    <header class="app-header">
+      <div>
+        <p class="eyebrow">GoalGetter</p>
+        <h1>Your ultra modern goal studio</h1>
+        <p class="subhead">Design your financial + health goals, track actions, and see progress in one calm space.</p>
+      </div>
+      <div class="header-actions">
+        <button class="ghost" id="reset-demo">Reset Demo</button>
+        <button class="primary" id="quick-add">Quick Add Action</button>
+      </div>
+    </header>
+
+    <section class="grid">
+      <article class="card summary">
+        <h2>Today</h2>
+        <div class="summary-grid">
+          <div>
+            <p class="label">Overall progress</p>
+            <p class="value" id="overall-progress">0%</p>
+            <div class="progress-bar">
+              <span id="overall-progress-bar"></span>
+            </div>
+          </div>
+          <div>
+            <p class="label">Active goals</p>
+            <p class="value" id="active-goals">0</p>
+            <p class="hint">Keep momentum with micro actions.</p>
+          </div>
+          <div>
+            <p class="label">Completed actions</p>
+            <p class="value" id="completed-actions">0</p>
+            <p class="hint">Small wins add up quickly.</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="card goals">
+        <div class="card-header">
+          <h2>Goals</h2>
+          <button class="ghost" id="new-goal">+ New goal</button>
+        </div>
+        <div class="goal-list" id="goal-list"></div>
+      </article>
+
+      <article class="card actions">
+        <div class="card-header">
+          <h2>Action studio</h2>
+          <button class="ghost" id="new-action">+ Add action</button>
+        </div>
+        <div class="action-list" id="action-list"></div>
+      </article>
+
+      <article class="card finance">
+        <div class="card-header">
+          <h2>Financial snapshot</h2>
+          <button class="ghost" id="edit-finance">Update</button>
+        </div>
+        <div class="finance-grid">
+          <div>
+            <p class="label">Monthly income</p>
+            <p class="value" id="income-value">$0</p>
+          </div>
+          <div>
+            <p class="label">Monthly debt payments</p>
+            <p class="value" id="debt-value">$0</p>
+          </div>
+          <div>
+            <p class="label">Emergency fund</p>
+            <p class="value" id="savings-value">$0</p>
+          </div>
+          <div>
+            <p class="label">Available for goals</p>
+            <p class="value" id="flex-value">$0</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="card health">
+        <div class="card-header">
+          <h2>Health tracker</h2>
+          <button class="ghost" id="log-health">Log entry</button>
+        </div>
+        <div class="health-grid">
+          <div>
+            <p class="label">Steps today</p>
+            <p class="value" id="steps-value">0</p>
+          </div>
+          <div>
+            <p class="label">Calories today</p>
+            <p class="value" id="calories-value">0</p>
+          </div>
+          <div>
+            <p class="label">Water (cups)</p>
+            <p class="value" id="water-value">0</p>
+          </div>
+          <div>
+            <p class="label">Streak</p>
+            <p class="value" id="streak-value">0 days</p>
+          </div>
+        </div>
+        <div class="health-log" id="health-log"></div>
+      </article>
+    </section>
+
+    <footer class="app-footer">
+      <p>Built for iPhone-friendly focus. Everything saves locally on your device.</p>
+    </footer>
+  </div>
+
+  <dialog id="goal-modal">
+    <form method="dialog" class="modal">
+      <h3>Create a goal</h3>
+      <label>
+        Goal name
+        <input type="text" id="goal-name" required />
+      </label>
+      <label>
+        Category
+        <select id="goal-category">
+          <option value="Financial">Financial</option>
+          <option value="Health">Health</option>
+          <option value="Personal">Personal</option>
+        </select>
+      </label>
+      <label>
+        Target amount / outcome
+        <input type="number" id="goal-target" min="1" required />
+      </label>
+      <label>
+        Current progress
+        <input type="number" id="goal-current" min="0" required />
+      </label>
+      <label>
+        Target date
+        <input type="date" id="goal-date" />
+      </label>
+      <div class="modal-actions">
+        <button class="ghost" value="cancel">Cancel</button>
+        <button class="primary" id="save-goal" value="default">Save goal</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="action-modal">
+    <form method="dialog" class="modal">
+      <h3>Add an action</h3>
+      <label>
+        Action title
+        <input type="text" id="action-title" required />
+      </label>
+      <label>
+        Link to goal
+        <select id="action-goal"></select>
+      </label>
+      <label>
+        Due date
+        <input type="date" id="action-date" />
+      </label>
+      <label>
+        Notes
+        <textarea id="action-notes" rows="3"></textarea>
+      </label>
+      <div class="modal-actions">
+        <button class="ghost" value="cancel">Cancel</button>
+        <button class="primary" id="save-action" value="default">Save action</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="finance-modal">
+    <form method="dialog" class="modal">
+      <h3>Update finances</h3>
+      <label>
+        Monthly income
+        <input type="number" id="finance-income" min="0" required />
+      </label>
+      <label>
+        Monthly debt payments
+        <input type="number" id="finance-debt" min="0" required />
+      </label>
+      <label>
+        Emergency fund
+        <input type="number" id="finance-savings" min="0" required />
+      </label>
+      <div class="modal-actions">
+        <button class="ghost" value="cancel">Cancel</button>
+        <button class="primary" id="save-finance" value="default">Save finances</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="health-modal">
+    <form method="dialog" class="modal">
+      <h3>Log health entry</h3>
+      <label>
+        Steps
+        <input type="number" id="health-steps" min="0" required />
+      </label>
+      <label>
+        Calories
+        <input type="number" id="health-calories" min="0" required />
+      </label>
+      <label>
+        Water (cups)
+        <input type="number" id="health-water" min="0" required />
+      </label>
+      <div class="modal-actions">
+        <button class="ghost" value="cancel">Cancel</button>
+        <button class="primary" id="save-health" value="default">Save entry</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="quick-modal">
+    <form method="dialog" class="modal">
+      <h3>Quick add action</h3>
+      <label>
+        Action
+        <input type="text" id="quick-title" required />
+      </label>
+      <label>
+        Goal
+        <select id="quick-goal"></select>
+      </label>
+      <div class="modal-actions">
+        <button class="ghost" value="cancel">Cancel</button>
+        <button class="primary" id="save-quick" value="default">Add</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
